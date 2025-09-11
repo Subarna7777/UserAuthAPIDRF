@@ -25,15 +25,15 @@ class UserModelAdmin(BaseUserAdmin):
     #Define the forms looks when adding a new user in admin panel
     add_fieldsets = (
         (None, {
-            'classes' : ('wide'), # makes the form look nicer stretch fields
+            'classes' : ('wide',), # makes the form look nicer stretch fields
             'fields' : ('email', 'name', 'tc', 'password1', 'password2') # fields shows in forms
         }),
     )
     
     
-    search_fields = ('email') # search by email
+    search_fields = ('email',) # search by email
     ordering = ('email', 'id') # sort by email first , then by id
-    filter_horizonyal = ()
+    filter_horizontal = ()
     
 
 admin.site.register(User, UserModelAdmin) # display the UserModelAdmin in admin panel
